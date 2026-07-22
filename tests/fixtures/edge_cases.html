@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edge Case Brief — Sanitizer Torture Test</title>
+<style>body { color: red; }</style>
+<script>alert('should be removed');</script>
+</head>
+<body>
+<nav id="topnav"><a href="#">Nav link should be gone</a></nav>
+<header class="site">Header chrome kept as generic content</header>
+
+<main>
+  <h1 onclick="alert(1)" style="color:red">Main Title</h1>
+  <div class="sub">Subtitle line kept as generic content</div>
+
+  <section class="item">
+    <h2><a href="https://example.com/article" onclick="steal()">An article link</a></h2>
+    <p class="plain">A paragraph with <b>bold</b> and a
+      <a href="javascript:alert('xss')">javascript link</a> that must lose its href,
+      plus a <a href="mailto:someone@example.com">mailto link</a> that must also lose its href,
+      and a safe <a href="http://example.com/plain-http">plain http link</a>.
+    </p>
+    <blockquote>A quoted remark worth preserving verbatim.</blockquote>
+    <ul>
+      <li>First bullet</li>
+      <li>Second bullet with <a href="https://example.com/b">a link</a></li>
+    </ul>
+    <ol>
+      <li>Step one</li>
+      <li>Step two</li>
+    </ol>
+  </section>
+
+  <form action="/subscribe"><input type="email" name="email"><button type="submit">Subscribe</button></form>
+  <button onclick="doStuff()">A stray button</button>
+
+  <script>document.write('should also be removed');</script>
+</main>
+
+<footer>Footer chrome should be removed entirely, including this text.</footer>
+</body>
+</html>
