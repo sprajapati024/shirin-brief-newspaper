@@ -2,3 +2,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 prototypes/
+
+# Generated sample artefacts (build_v2_epub.py regenerates these)
+sample-v2/*.epub
+sample-v2/*.pdf
+sample-v2/*.png
+sample-v2/*.jpg
+sample-v2/*.html
